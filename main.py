@@ -2,6 +2,7 @@ from cnnClassifier import logger
 from cnnClassifier.pipeline.ingestion_pipeline import DataIngestionPipeline
 from cnnClassifier.pipeline.prepare_base_model_pipeline import PrepareBaseModelTrainingPipeline
 from cnnClassifier.pipeline.model_training import ModelTrainingPipeline
+from cnnClassifier.pipeline.evaluation_mlflow import EvaluationPipeline
 
 
 try: 
@@ -31,6 +32,17 @@ try:
     obj = ModelTrainingPipeline()
     obj.main()
     logger.info(">>>>>>>>>>>>>>>>>> Model Training Completed <<<<<<<<<<<<<<<<<")
+except Exception as e:
+    logger.exception(e)
+    raise e
+
+
+try:
+    logger.info("*************************************")
+    logger.info(f">>>>>>>>>>>>>>>>> Model Evaluation Started <<<<<<<<<<<<<<<<<<<<<<<<<<<")
+    obj = EvaluationPipeline()
+    obj.main()
+    logger.info(f">>>>>>>>>>>>>>>>>>>>> Model Evaluation Complete <<<<<<<<<<<<<<<<<<<<<<<<<<<<")
 except Exception as e:
     logger.exception(e)
     raise e
